@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package veiculo;
+
+option java_multiple_files = true;
+option java_package = "dev.eduardo.veiculo";
+
+
+service VeiculoService{
+  rpc ConsultarVeiculo(VeiculoRequest) returns (VeiculoResponse);
+}
+
+message VeiculoRequest {
+  string placa = 1;
+}
+
+message VeiculoResponse{
+  string placa = 1;
+  //string modelo = 2;
+  string marca = 3;
+  int32 ano = 4;
+  bool disponivel = 5;
+
+}
